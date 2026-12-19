@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cinema-black: #020408;
+}
+
+body {
+  background-color: var(--cinema-black);
+  color: #e2e8f0;
+  overflow-x: hidden;
+}
+
+/* FlagWave Letter Physics */
+.flag-ch {
+  display: inline-block;
+  animation: flagWave 2.8s ease-in-out infinite;
+}
+
+@keyframes flagWave {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-4px) rotate(-2deg);
+    color: #00d2ff;
+    text-shadow: 0 0 14px rgba(0, 210, 255, 0.45);
+  }
+  75% {
+    transform: translateY(3px) rotate(2deg);
+    color: #00ff88;
+    text-shadow: 0 0 14px rgba(0, 255, 136, 0.45);
+  }
+}
+
+/* Custom Cyber Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #020408;
+}
+::-webkit-scrollbar-thumb {
+  background: #0d1a2d;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #00d2ff, #00ff88);
+}
+
+/* Aurora Lights Blobs */
+.aurora-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.9;
+}
+
+@keyframes auroraA {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(60px, 40px) scale(1.18); }
+}
+
+@keyframes auroraB {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-50px, -35px) scale(1.12); }
+}
+
+@keyframes auroraC {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, -45px) scale(1.2); }
+}
+
+.animate-aurora-a { animation: auroraA 14s ease-in-out infinite; }
+.animate-aurora-b { animation: auroraB 16s ease-in-out infinite; }
+.animate-aurora-c { animation: auroraC 18s ease-in-out infinite; }
+
+/* SwipeMaskNav Sheen Effect */
+.nav-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(0, 255, 136, 0.08) 50%, transparent 100%);
+  transform: translateX(-100%);
+  animation: navSheen 6s infinite ease-in-out;
+}
+
+@keyframes navSheen {
+  0%, 20% { transform: translateX(-100%); }
+  50%, 100% { transform: translateX(100%); }
+}
+
+/* SVG Gooey Container */
+.gooey-filter-container {
+  filter: url("#gooey-filter");
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
