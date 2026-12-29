@@ -22,7 +22,7 @@ export default function ContactSection() {
         />
         <a
           href="mailto:prathebala@gmail.com?subject=Opportunity%20Discussion"
-          className="inline-flex items-center gap-2 rounded-full bg-[#00ff88] px-7 py-3 text-sm font-semibold text-black transition hover:bg-[#00d2ff] active:scale-95"
+          className="inline-flex items-center gap-2 rounded-full btn-grad px-7 py-3 text-sm font-semibold transition active:scale-95"
         >
           Send a message
           <ArrowUpRight className="h-4 w-4" />

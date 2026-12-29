@@ -67,7 +67,7 @@ export default function ProjectsSection() {
               e.stopPropagation();
               setSelected(p);
             }}
-            className="inline-flex w-fit items-center gap-2 rounded-full bg-[#00ff88] px-5 py-2.5 text-sm font-semibold text-black transition hover:bg-[#00d2ff]"
+            className="inline-flex w-fit items-center gap-2 rounded-full btn-grad px-5 py-2.5 text-sm font-semibold transition"
           >
             Full details
             <ArrowUpRight className="h-4 w-4" />

@@ -6,17 +6,12 @@ import ContactSection from "@/components/sections/ContactSection";
 import Footer from "@/components/sections/Footer";
 import MagneticMorphStack from "@/components/ui/MagneticMorphStack";
 import LayeredPanelReveal from "@/components/ui/LayeredPanelReveal";
+import AuroraBackground from "@/components/background/AuroraBackground";
 
 export default function Home() {
   return (
     <main className="relative min-h-screen overflow-x-clip bg-[#020408] text-white selection:bg-[#00d2ff]/30 selection:text-white">
-      <div
-        className="pointer-events-none fixed inset-0 z-0"
-        style={{
-          background:
-            "radial-gradient(60% 40% at 50% 0%, rgba(0,112,243,0.14), transparent 70%), radial-gradient(40% 30% at 90% 100%, rgba(0,255,136,0.06), transparent 70%)",
-        }}
-      />
+      <AuroraBackground />
 
       <Navbar />
 

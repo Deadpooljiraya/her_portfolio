@@ -126,7 +126,7 @@ export default function Navbar() {
           <div className="flex items-center gap-2">
             <a
               href="#contact"
-              className="hidden items-center gap-1.5 rounded-full bg-[#00ff88] px-4 py-2 text-sm font-semibold text-black transition hover:bg-[#00d2ff] active:scale-95 sm:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full btn-grad px-4 py-2 text-sm font-semibold transition active:scale-95 sm:inline-flex"
             >
               Get in touch
               <ArrowUpRight className="h-4 w-4" />
@@ -197,7 +197,7 @@ export default function Navbar() {
               <a
                 href="#contact"
                 onClick={() => setOpen(false)}
-                className="mt-2 flex items-center justify-center gap-2 rounded-2xl bg-[#00ff88] py-3.5 text-sm font-semibold text-black"
+                className="mt-2 flex items-center justify-center gap-2 rounded-2xl btn-grad py-3.5 text-sm font-semibold"
               >
                 Get in touch
                 <ArrowUpRight className="h-4 w-4" />

@@ -29,8 +29,8 @@ export default function MagneticMorphStack() {
   const contentOpacity = useTransform(p, [0.3, 0.5], [0, 1]);
 
   return (
-    <div id="home" ref={containerRef} className="relative h-[350vh] bg-[#020408]">
-      <div className="absolute left-1/2 top-0 z-30 h-px w-full max-w-7xl -translate-x-1/2 bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+    <div id="home" ref={containerRef} className="relative h-[350vh]">
+              <div className="absolute left-1/2 top-0 z-30 h-px w-full max-w-7xl -translate-x-1/2 bg-gradient-to-r from-transparent via-white/10 to-transparent" />
 
       <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden">
         <motion.div
@@ -126,7 +126,7 @@ export default function MagneticMorphStack() {
 
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-full bg-[#00ff88] px-7 py-3 text-sm font-semibold text-black transition hover:bg-[#00d2ff] active:scale-95"
+              className="inline-flex items-center gap-2 rounded-full btn-grad px-7 py-3 text-sm font-semibold transition active:scale-95"
             >
               View selected work
               <ArrowUpRight className="h-4 w-4" />
