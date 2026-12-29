@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { IMPACT_PANELS, type ImpactPanel } from "@/lib/impactPanels";
+import { IMPACT_PANELS, type ImpactPanel } from "../../lib/impactPanels";
 
 const ACCENT = {
   blue: { bar: "bg-[#00d2ff]", text: "text-[#00d2ff]", glow: "rgba(0,210,255,0.20)" },

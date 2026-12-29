@@ -10,7 +10,16 @@ interface GlassCardProps {
   containerClassName?: string;
   onClick?: () => void;
   interactive?: boolean;
+  direction?: "left" | "right" | "up" | "down" | string;
+  delay?: number;
 }
+
+const OFFSET: Record<string, { x: number; y: number }> = {
+  left: { x: -60, y: 0 },
+  right: { x: 60, y: 0 },
+  up: { x: 0, y: 40 },
+  down: { x: 0, y: -40 },
+};
 
 export default function GlassCard({
   children,
@@ -18,6 +27,8 @@ export default function GlassCard({
   containerClassName,
   onClick,
   interactive = true,
+  direction,
+  delay = 0,
 }: GlassCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
@@ -27,7 +38,7 @@ export default function GlassCard({
   const smoothX = useSpring(mouseX, { damping: 30, stiffness: 300 });
   const smoothY = useSpring(mouseY, { damping: 30, stiffness: 300 });
 
-  const spotlight = useMotionTemplate`radial-gradient(480px circle at ${smoothX}px ${smoothY}px, rgba(34,211,238,0.06), transparent 80%)`;
+  const spotlight = useMotionTemplate`radial-gradient(480px circle at ${smoothX}px ${smoothY}px, rgba(0,210,255,0.08), transparent 80%)`;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!cardRef.current) return;
@@ -36,6 +47,8 @@ export default function GlassCard({
     mouseY.set(e.clientY - rect.top);
   };
 
+  const from = direction ? OFFSET[direction] ?? OFFSET.up : null;
+
   return (
     <motion.div
       ref={cardRef}
@@ -43,10 +56,14 @@ export default function GlassCard({
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onClick={onClick}
+      initial={from ? { opacity: 0, x: from.x, y: from.y } : undefined}
+      whileInView={from ? { opacity: 1, x: 0, y: 0 } : undefined}
+      viewport={from ? { once: true, margin: "-60px" } : undefined}
+      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
       whileHover={interactive && onClick ? { y: -2 } : undefined}
       className={cn(
         "group relative overflow-hidden border border-white/10 bg-white/[0.03] backdrop-blur-xl transition-colors duration-300",
-        interactive && "hover:border-white/20",
+        interactive && "hover:border-[#00d2ff]/30",
         containerClassName
       )}
     >
