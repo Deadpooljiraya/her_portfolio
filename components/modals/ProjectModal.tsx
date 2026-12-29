@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { AlertTriangle, Cpu, Layers, TrendingUp, X } from "lucide-react";
+import { X } from "lucide-react";
 import type { Project } from "@/lib/data";
 
 export default function ProjectModal({
@@ -12,104 +13,103 @@ export default function ProjectModal({
   project: Project | null;
   onClose: () => void;
 }) {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
   useEffect(() => {
     if (!project) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
-    const prevOverflow = document.body.style.overflow;
+    const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = prev;
     };
   }, [project, onClose]);
 
-  return (
+  if (!mounted) return null;
+
+  return createPortal(
     <AnimatePresence>
       {project && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
           onClick={onClose}
         >
           <motion.div
-            initial={{ scale: 0.92, y: 20, opacity: 0 }}
+            initial={{ scale: 0.95, y: 20, opacity: 0 }}
             animate={{ scale: 1, y: 0, opacity: 1 }}
-            exit={{ scale: 0.92, y: 20, opacity: 0 }}
-            transition={{ type: "spring", duration: 0.5, bounce: 0.2 }}
+            exit={{ scale: 0.95, y: 20, opacity: 0 }}
+            transition={{ type: "spring", duration: 0.45, bounce: 0.15 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[90vh] w-full max-w-4xl space-y-6 overflow-y-auto rounded-3xl border border-violet-500/40 bg-[#070b14]/95 p-6 text-white shadow-2xl sm:p-10"
+            className="relative max-h-[90vh] w-full max-w-3xl space-y-6 overflow-y-auto rounded-2xl border border-white/10 bg-[#0a0e14] p-6 text-white shadow-2xl sm:p-10"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+            <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
               <div>
-                <span className="rounded-full border border-violet-800/40 bg-violet-950/60 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-violet-400">
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#00d2ff]">
                   {project.cat}
-                </span>
-                <h3 className="mt-3 text-2xl font-black text-white sm:text-3xl">{project.title}</h3>
-                <p className="mt-1 text-xs text-gray-400 sm:text-sm">{project.tagline}</p>
+                </p>
+                <h3 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
+                  {project.title}
+                </h3>
+                <p className="mt-2 text-sm text-slate-400">{project.tagline}</p>
               </div>
-              <motion.button
-                whileHover={{ scale: 1.1, rotate: 90 }}
-                whileTap={{ scale: 0.9 }}
+              <button
                 onClick={onClose}
                 aria-label="Close"
-                className="rounded-xl border border-white/10 bg-white/5 p-2 text-gray-400 transition hover:bg-white/10 hover:text-white"
+                className="rounded-lg border border-white/10 p-2 text-slate-400 transition hover:bg-white/10 hover:text-white"
               >
                 <X className="h-5 w-5" />
-              </motion.button>
+              </button>
             </div>
 
             <div className="grid gap-4 md:grid-cols-2">
-              <div className="space-y-2 rounded-2xl border border-white/5 bg-black/40 p-5">
-                <h4 className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-amber-300">
-                  <AlertTriangle className="h-4 w-4" /> The Operational Bottleneck
+              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-5">
+                <h4 className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                  Challenge
                 </h4>
-                <p className="text-xs leading-relaxed text-gray-300 sm:text-sm">{project.problem}</p>
+                <p className="mt-2 text-sm leading-relaxed text-slate-300">{project.problem}</p>
               </div>
-              <div className="space-y-2 rounded-2xl border border-white/5 bg-black/40 p-5">
-                <h4 className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-emerald-300">
-                  <TrendingUp className="h-4 w-4" /> Verified Production Impact
+              <div className="rounded-xl border border-[#00d2ff]/20 bg-[#00d2ff]/[0.04] p-5">
+                <h4 className="font-mono text-[11px] uppercase tracking-wider text-[#00d2ff]">
+                  Impact
                 </h4>
-                <p className="text-xs leading-relaxed text-gray-300 sm:text-sm">{project.impact}</p>
+                <p className="mt-2 text-sm leading-relaxed text-slate-200">{project.impact}</p>
               </div>
             </div>
 
-            <div className="space-y-3 rounded-2xl border border-white/5 bg-black/40 p-5">
-              <h4 className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-violet-300">
-                <Cpu className="h-4 w-4" /> Technical Architecture & Engineering Decisions
+            <div>
+              <h4 className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                Architecture & decisions
               </h4>
-              <ul className="space-y-2.5 text-xs text-gray-300 sm:text-sm">
-                {project.solution.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5">
-                    <span className="mt-0.5 shrink-0 font-bold text-violet-400">•</span>
-                    <span>{item}</span>
+              <ul className="mt-3 space-y-3 text-sm text-slate-300">
+                {project.solution.map((s, i) => (
+                  <li key={i} className="flex items-start gap-3">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00d2ff]" />
+                    <span className="leading-relaxed">{s}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="space-y-2 pt-2">
-              <h4 className="flex items-center gap-2 font-mono text-xs text-gray-400">
-                <Layers className="h-3.5 w-3.5 text-violet-400" /> Technical Stack & Protocols:
-              </h4>
-              <div className="flex flex-wrap gap-2">
-                {project.tech.map((t) => (
-                  <span
-                    key={t}
-                    className="rounded-lg border border-white/10 bg-white/5 px-3 py-1 font-mono text-xs text-violet-200"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
+            <div className="flex flex-wrap gap-2 border-t border-white/10 pt-5">
+              {project.tech.map((t) => (
+                <span
+                  key={t}
+                  className="rounded-md border border-white/10 bg-white/5 px-3 py-1 font-mono text-xs text-slate-300"
+                >
+                  {t}
+                </span>
+              ))}
             </div>
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }

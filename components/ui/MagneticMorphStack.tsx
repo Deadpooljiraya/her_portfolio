@@ -1,0 +1,143 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import { JOIN_DATE } from "@/lib/data";
+import { asset } from "@/lib/paths";
+
+export default function MagneticMorphStack() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [photoOk, setPhotoOk] = useState(true);
+
+  const years = Math.floor((Date.now() - JOIN_DATE.getTime()) / (365.25 * 24 * 3600 * 1000));
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end end"],
+  });
+
+  const p = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
+
+  const heroScale = useTransform(p, [0, 0.4], [1, 0.5]);
+  const heroX = useTransform(p, [0, 0.4], ["0%", "-20%"]);
+  const heroRadius = useTransform(p, [0, 0.4], ["0rem", "2rem"]);
+  const heroOpacity = useTransform(p, [0.3, 0.5], [1, 0]);
+  const heroTextOpacity = useTransform(p, [0, 0.2], [1, 0]);
+
+  const contentX = useTransform(p, [0.3, 0.6], ["100%", "0%"]);
+  const contentOpacity = useTransform(p, [0.3, 0.5], [0, 1]);
+
+  return (
+    <div id="home" ref={containerRef} className="relative h-[350vh] bg-[#020408]">
+      <div className="absolute left-1/2 top-0 z-30 h-px w-full max-w-7xl -translate-x-1/2 bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+
+      <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden">
+        <motion.div
+          style={{ scale: heroScale, x: heroX, borderRadius: heroRadius, opacity: heroOpacity }}
+          className="relative z-20 h-full w-full overflow-hidden border border-white/10 bg-[#050b14] shadow-2xl md:!opacity-100"
+        >
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(70% 60% at 75% 40%, rgba(0,112,243,0.28), transparent 65%), radial-gradient(50% 50% at 10% 100%, rgba(0,255,136,0.10), transparent 70%)",
+            }}
+          />
+          <div
+            className="absolute inset-0 opacity-40"
+            style={{
+              backgroundSize: "56px 56px",
+              backgroundImage:
+                "linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px)",
+              maskImage: "radial-gradient(ellipse at 60% 40%, #000 0%, transparent 75%)",
+              WebkitMaskImage: "radial-gradient(ellipse at 60% 40%, #000 0%, transparent 75%)",
+            }}
+          />
+
+          {photoOk && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={asset("/pratheepa.png")}
+              alt="Pratheepa Balasubramaniam"
+              onError={() => setPhotoOk(false)}
+              className="absolute bottom-0 right-0 hidden h-[85%] w-auto max-w-[55%] object-contain object-bottom opacity-90 md:block"
+              style={{
+                maskImage: "linear-gradient(to left, #000 65%, transparent)",
+                WebkitMaskImage: "linear-gradient(to left, #000 65%, transparent)",
+              }}
+            />
+          )}
+
+          <motion.div
+            style={{ opacity: heroTextOpacity }}
+            className="absolute inset-0 flex flex-col justify-center px-6 md:px-20"
+          >
+            <p className="mb-5 font-mono text-xs uppercase tracking-[0.25em] text-[#00d2ff]">
+              PL/SQL Developer · Oracle Retail WMS
+            </p>
+            <h1 className="max-w-3xl text-5xl font-semibold leading-[1.02] tracking-tight text-white md:text-7xl lg:text-8xl">
+              Pratheepa
+              <br />
+              Balasubramaniam
+            </h1>
+            <p className="mt-6 max-w-xl text-base text-slate-400 md:text-lg">
+              SQL, PL/SQL, Oracle Forms and team leadership at Tata Consultancy Services, Chennai.
+            </p>
+            <div className="mt-10 flex items-center gap-3 text-sm text-slate-400">
+              <span className="h-px w-10 bg-[#00ff88]/70" />
+              Scroll to explore
+            </div>
+          </motion.div>
+        </motion.div>
+
+        <motion.div
+          style={{ x: contentX, opacity: contentOpacity }}
+          className="absolute right-[5%] z-10 w-[90%] md:w-[38%]"
+        >
+          <div className="space-y-8">
+            <div className="space-y-4">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#00d2ff]">About</p>
+              <h2 className="text-3xl font-semibold leading-tight tracking-tight text-white md:text-5xl">
+                Dependable systems,
+                <br />
+                led with clarity.
+              </h2>
+              <p className="text-base leading-relaxed text-slate-400 md:text-lg">
+                {years}+ years at TCS, from Oracle WMS support on major UAE retail projects to
+                PL/SQL development and leading a team of 13.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-sm">
+                <h4 className="font-semibold text-white">Leadership</h4>
+                <p className="mt-2 text-sm text-slate-400">
+                  Team of 13, with 40% faster ticket resolution in six months.
+                </p>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-sm">
+                <h4 className="font-semibold text-white">Delivery</h4>
+                <p className="mt-2 text-sm text-slate-400">
+                  50 change requests deployed in one year.
+                </p>
+              </div>
+            </div>
+
+            <a
+              href="#projects"
+              className="inline-flex items-center gap-2 rounded-full bg-[#00ff88] px-7 py-3 text-sm font-semibold text-black transition hover:bg-[#00d2ff] active:scale-95"
+            >
+              View selected work
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </div>
+        </motion.div>
+
+        <div className="absolute right-0 top-0 z-0 h-full w-1/2 bg-white/[0.015]" />
+      </div>
+
+      <div className="absolute bottom-0 left-1/2 z-30 h-px w-full max-w-7xl -translate-x-1/2 bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+    </div>
+  );
+}
