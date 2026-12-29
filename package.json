@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "export": "next build",
-    "deploy": "rimraf out && next build && gh-pages -d out"
+    "deploy": "rimraf out && next build && gh-pages -d out --dotfiles"
   },
   "dependencies": {
     "clsx": "^2.1.1",

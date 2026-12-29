@@ -13,7 +13,7 @@ const RESUME_DOWNLOAD_NAME = "Pratheepa_Balasubramaniam_Resume.pdf";
 const ACHIEVEMENTS: [string, string][] = [
   ["50 Change Requests", "Successfully deployed 50 change requests using Oracle Forms and PL/SQL procedures in 1 year."],
   ["15 Batch Jobs Automated", "Automated 15 PL/SQL jobs running at fixed frequencies, decreasing ticket volume by 25% in six months."],
-  ["40% Faster Resolution", "Led a team of 13, reducing ticket resolution time by 40% in six months."],
+  ["40% Faster Resolution", "Led a team of 4, reducing ticket resolution time by 40% in six months."],
   ["95% Within 24 Hours", "Resolved 95% of client tickets within 24 hours, enhancing customer satisfaction during critical festive shopping events."],
   ["40 SOPs", "Created 40 SOPs detailing architecture, functional flows and processes."],
 ];
@@ -109,7 +109,7 @@ export default function ExperienceSection() {
           <p className="text-xs leading-relaxed text-neutral-300 sm:text-sm">
             Accomplished PLSQL Developer with a proven track record at TCS, specializing in Oracle
             Retail Warehouse Management System (ORWMS) and effective team leadership. Successfully
-            led a team of 13 in optimizing ticket management processes, resulting in improved
+            led a team of 4 in optimizing ticket management processes, resulting in improved
             operational efficiency. Demonstrated expertise in PL/SQL, SQL, and analytical
             problem-solving, delivering high-quality solutions while enhancing data integrity and
             automation. Committed to leveraging technical skills to drive continuous improvement and

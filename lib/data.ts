@@ -64,7 +64,7 @@ export const RETAIL_ACHIEVEMENTS: Project[] = [
     cat: "Operational Leadership",
     title: "Effective Team Leadership: 13-Engineer Support Governance",
     tagline:
-      "Led a team of 13 support engineers, reducing incident resolution time by 40% in six months.",
+      "Led a team of 4 support engineers, reducing incident resolution time by 40% in six months.",
     tech: ["Team Leadership", "Incident Governance", "ServiceNow", "ManageEngine", "ITIL"],
     problem:
       "Inconsistent incident triage processes and ad-hoc troubleshooting led to prolonged ticket backlogs across UAE & Middle East stores.",
@@ -263,7 +263,7 @@ export const ROADMAP = [
   { name: "RMS, RIM & RESA Integration", status: "Mastered", desc: "Merchandising item masters, sales audits, inventory management, and store replenishment." },
   { name: "Oracle Forms 12c & PL/SQL", status: "Mastered", desc: "Custom Forms development, packages, stored procedures, triggers, cursors, and SQL performance tuning." },
   { name: "High-Volume Retail SLA & RCA", status: "Mastered", desc: "95% 24h festive SLA compliance, root-cause analysis (RCA), and 40 architectural SOPs." },
-  { name: "Team Leadership & Mentoring", status: "Mastered", desc: "Led a team of 13 engineers, slashing resolution times by 40% in 6 months." },
+  { name: "Team Leadership & Mentoring", status: "Mastered", desc: "Led a team of 4 engineers, slashing resolution times by 40% in 6 months." },
   { name: "Tokenization & Context Windows", status: "Mastered", desc: "BPE subword tokens, token IDs, lost-in-the-middle context mitigation." },
   { name: "Vector Math & Dense Embeddings", status: "Mastered", desc: "1536-dim embeddings, cosine similarity vs Euclidean distance, bi-encoder scoring." },
   { name: "Vector Databases & HNSW (Qdrant)", status: "In Progress", desc: "Hierarchical Navigable Small World graphs, ANN similarity search, metadata filters." },

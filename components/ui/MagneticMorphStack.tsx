@@ -5,6 +5,15 @@ import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { JOIN_DATE } from "@/lib/data";
 import { asset } from "@/lib/paths";
+import RoleShift from "@/components/ui/RoleShift";
+
+const TEAM_SIZE = 4;
+const HIGHLIGHTS = [
+  { big: String(TEAM_SIZE), title: "Leadership", text: "Team of 4, with 40% faster ticket resolution in six months." },
+  { big: "30+", title: "Delivery", text: "30 change requests deployed in each year." },
+  { big: "20+", title: "Automation", text: "20+ PL/SQL jobs automated, cutting ticket volume by 25% in six months." },
+  { big: "95%", title: "Responsiveness", text: "Client tickets resolved within 24 hours, even during festive peaks." },
+];
 
 export default function MagneticMorphStack() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -73,9 +82,7 @@ export default function MagneticMorphStack() {
             style={{ opacity: heroTextOpacity }}
             className="absolute inset-0 flex flex-col justify-center px-6 md:px-20"
           >
-            <p className="mb-5 font-mono text-xs uppercase tracking-[0.25em] text-[#00d2ff]">
-              PL/SQL Developer · Oracle Retail WMS
-            </p>
+            <RoleShift className="mb-5" />
             <h1 className="max-w-3xl text-5xl font-semibold leading-[1.02] tracking-tight text-white md:text-7xl lg:text-8xl">
               Pratheepa
               <br />
@@ -98,31 +105,33 @@ export default function MagneticMorphStack() {
           <div className="space-y-8">
             <div className="space-y-4">
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#00d2ff]">About</p>
-              <h2 className="text-3xl font-semibold leading-tight tracking-tight text-white md:text-5xl">
+              <h2 className="text-3xl font-semibold leading-tight tracking-tight text-white md:text-4xl">
                 Dependable systems,
                 <br />
                 led with clarity.
               </h2>
               <p className="text-base leading-relaxed text-slate-400 md:text-lg">
                 {years}+ years at TCS, from Oracle WMS support on major UAE retail projects to
-                PL/SQL development and leading a team of 13.
+                PL/SQL development and leading a team of {TEAM_SIZE}.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-sm">
-                <h4 className="font-semibold text-white">Leadership</h4>
-                <p className="mt-2 text-sm text-slate-400">
-                  Team of 13, with 40% faster ticket resolution in six months.
-                </p>
-              </div>
-              <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-sm">
-                <h4 className="font-semibold text-white">Delivery</h4>
-                <p className="mt-2 text-sm text-slate-400">
-                  50 change requests deployed in one year.
-                </p>
-              </div>
-            </div>
+            <div className="grid grid-cols-2 gap-3">
+                {HIGHLIGHTS.map((h) => (
+                    <div
+                    key={h.title}
+                    className="group rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm transition-colors hover:border-[#00d2ff]/40"
+                    >
+                    <div className="flex items-baseline justify-between gap-2">
+                        <h4 className="text-sm font-semibold text-white">{h.title}</h4>
+                        <span className="bg-gradient-to-r from-[#00d2ff] to-[#00ff88] bg-clip-text text-xl font-semibold text-transparent">
+                        {h.big}
+                        </span>
+                    </div>
+                    <p className="mt-2 text-xs leading-relaxed text-slate-400">{h.text}</p>
+                    </div>
+                ))}
+                </div>
 
             <a
               href="#projects"

@@ -39,13 +39,13 @@ export const IMPACT_PANELS: ImpactPanel[] = [
   },
   {
     title: "Leadership",
-    tagline: "Team of 13",
+    tagline: "team of 4",
     description:
       "Leading a team through ticket management and process improvement, with clear ownership and documented ways of working.",
     metric: "40%",
     metricLabel: "faster ticket resolution in six months",
     points: [
-      "Led a team of 13 across ticket management",
+      "Led a team of 4 across ticket management",
       "40 SOPs covering architecture, functional flows and processes",
       "Ticket lifecycle managed in ServiceNow and ManageEngine",
     ],
